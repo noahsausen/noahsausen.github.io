@@ -32,14 +32,14 @@ export default function App() {
 function Terminal({children, command, typeDelay, preTypeDelay, postTypeDelay, showFull, showOutput, setShowOutput}) {
     return showFull ? (
         <section className={showOutput ? "cursor-hidden" : ""}>
-            <p><small>guest@home ~ %</small> <b><TypeIt options={{
+            <p><small>{/*guest@home ~ %*/}❯ <b><TypeIt options={{
                 speed: typeDelay,
                 lifeLike: true,
                 cursor: true,
                 cursorChar: "<span class='cursor-block'>█</span>",
                 startDelay: preTypeDelay,
                 afterComplete: () => setTimeout(() => setShowOutput(true), postTypeDelay)
-            }}>{command}</TypeIt></b></p>
+            }}>{command}</TypeIt></b></small></p>
             {showOutput ? children : null}
         </section>
     ) : null
@@ -70,6 +70,7 @@ function Loader({hide, setHide}) {
                 startDelay: 500,
                 afterComplete: () => setTimeout(() => setHide(true), 500)
             }}>██████████████████</TypeIt>
+            <span id="preloader" aria-hidden="true">ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789</span>
         </div>
     ) : null
 }
@@ -78,8 +79,8 @@ function Whoami(props) {
     return (
         <Terminal command="whoami" typeDelay={60} preTypeDelay={500} postTypeDelay={300} {...props}>
             <h1 id="name">Noah Sausen</h1>
-            <p>I'm a high school student in New York building robots, websites, and software.
-                I'm also interested in live sound and <Link href="https://flipper.net">pentesting</Link>.</p>
+            <p>I'm a high school student in New York coding robots, websites, and software.
+                I also do live sound design and <Link href="https://flipper.net">pentesting</Link>.</p>
         </Terminal>
     )
 }
@@ -88,13 +89,13 @@ function Experience(props) {
     return (
         <Terminal command="experience" typeDelay={50} preTypeDelay={1000} postTypeDelay={400} {...props}>
             <hr/>
-            <Link href="https://www.summertech.net">SummerTech</Link>
-            <p>├─ <mark>Counselor-in-Training (2026)</mark></p>
-            <p>└─ Coding Teacher</p>
-            <hr/>
             <Link href="https://jellyfishbbhs.com">FTC Team 4654 Jellyfish</Link>
             <p>├─ Software Officer (26-27)</p>
             <p>└─ Programmer</p>
+            <hr/>
+            <Link href="https://www.summertech.net">SummerTech</Link>
+            <p>├─ Counselor-in-Training (2026)</p>
+            <p>└─ Python/Java/Web Teacher</p>
             <hr/>
             <Link href="https://www.instagram.com/bbhstheater">BBHS Theatre</Link>
             <p>└─ Sound Designer / Technician</p>

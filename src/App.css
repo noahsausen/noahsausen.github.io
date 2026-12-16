@@ -54,6 +54,15 @@ html, body, #root {
   width: 11.5em;
 }
 
+#loader #preloader {
+  font-family: "Press Start 2P", sans-serif;
+  position: fixed;
+  top: -9999px;
+  left: -9999px;
+  opacity: 0;
+  visibility: hidden;
+}
+
 #name {
   font-family: "Press Start 2P", sans-serif;
   font-weight: 400;
@@ -91,9 +100,10 @@ a {
 
 a:hover {
   text-decoration: underline;
-  text-decoration-color: hsl(0 0% 95%);
-  text-decoration-thickness: unset;
-  text-underline-offset: unset;
+  text-decoration-color: hsl(0 0% 60%);
+  /*text-decoration-color: hsl(0 0% 95%);*/
+  /*text-decoration-thickness: unset;*/
+  /*text-underline-offset: unset;*/
 }
 
 mark, mark a {
