@@ -7,6 +7,7 @@ import githubIcon from "./assets/github.svg";
 import emailIcon from "./assets/email.svg";
 import instagramIcon from "./assets/instagram.svg";
 import discordIcon from "./assets/discord.svg";
+import linkedinIcon from "./assets/linkedin.svg";
 
 export default function App() {
     const [show1, setShow1] = useState(false);
@@ -139,6 +140,7 @@ function Contact(props) {
             <div id="contact">
                 <LinkIcon iconFile={emailIcon} href="mailto:noahsausen@gmail.com">Email</LinkIcon>
                 <LinkIcon iconFile={githubIcon} href="https://github.com/noahsausen">GitHub</LinkIcon>
+                <LinkIcon iconFile={linkedinIcon} href="https://www.linkedin.com/in/noahsausen">GitHub</LinkIcon>
                 <LinkIcon iconFile={instagramIcon} href="https://www.instagram.com/noahsausen">Instagram</LinkIcon>
                 <LinkIcon iconFile={discordIcon} href="https://discord.com/users/990740976043704370">Discord</LinkIcon>
             </div>
