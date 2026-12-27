@@ -1,6 +1,6 @@
 import './App.css';
 
-import { useState } from "react";
+import {useState, type Dispatch, type ReactNode, type SetStateAction, } from "react";
 import TypeIt from 'typeit-react';
 
 import githubIcon from "./assets/github.svg";
@@ -8,6 +8,12 @@ import emailIcon from "./assets/email.svg";
 import instagramIcon from "./assets/instagram.svg";
 import discordIcon from "./assets/discord.svg";
 import linkedinIcon from "./assets/linkedin.svg";
+
+type SectionProps = {
+    showFull: boolean;
+    showOutput: boolean;
+    setShowOutput: Dispatch<SetStateAction<boolean>>;
+};
 
 export default function App() {
     const [show1, setShow1] = useState(false);
@@ -24,43 +30,49 @@ export default function App() {
         <Stack showFull={show3} showOutput={show4} setShowOutput={setShow4}/>
         <Projects showFull={show4} showOutput={show5} setShowOutput={setShow5}/>
         <Contact showFull={show5} showOutput={show6} setShowOutput={setShow6}/>
-    </> )
+    </> );
 }
 
 
 // REUSABLE COMPONENTS ↓ -------------- ↓ -------------- ↓
-function Terminal({children, command, typeDelay, preTypeDelay, postTypeDelay, showFull, showOutput, setShowOutput}) {
-    return showFull ? (
-        <section className={showOutput ? "cursor-hidden" : ""}>
+function Terminal(props: {
+    children: ReactNode;
+    command: string;
+    typeDelay: number;
+    preTypeDelay: number;
+    postTypeDelay: number;
+} & SectionProps) {
+    return props.showFull ? (
+        <section className={props.showOutput ? "cursor-hidden" : ""}>
             <p><small>{/*guest@home ~ %*/}❯ <b><TypeIt options={{
-                speed: typeDelay,
+                speed: props.typeDelay,
                 lifeLike: true,
                 cursor: true,
                 cursorChar: "<span class='cursor-block'>█</span>",
-                startDelay: preTypeDelay,
-                afterComplete: () => setTimeout(() => setShowOutput(true), postTypeDelay)
-            }}>{command}</TypeIt></b></small></p>
-            {showOutput ? children : null}
+                startDelay: props.preTypeDelay,
+                afterComplete: () => setTimeout(() => props.setShowOutput(true), props.postTypeDelay)
+            }}>{props.command}</TypeIt></b></small></p>
+            {props.showOutput ? props.children : null}
         </section>
-    ) : null
+    ) : null;
 }
 
-function Link({href, children}) {
+function Link(props: {href: string, children: ReactNode}) {
     return (
-        <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
+        <a href={props.href} target="_blank" rel="noopener noreferrer">{props.children}</a>
     );
 }
 
-function LinkIcon({href, iconFile, children}) {
+function LinkIcon(props: {href: string, iconFile: string, children: string}) {
     return (
-        <a href={href} target="_blank" rel="noopener noreferrer"><img src={iconFile} alt={children} title={children}/></a>
-    )
+        <Link href={props.href}><img src={props.iconFile} alt={props.children} title={props.children}/></Link>
+    );
 }
 
 
 // PAGE SECTIONS ↓ -------------- ↓ -------------- ↓
-function Loader({hide, setHide}) {
-    return !hide ? (
+function Loader(props: {hide: boolean; setHide: Dispatch<SetStateAction<boolean>>}) {
+    return !props.hide ? (
         <div id="loader">
             <p>Booting...</p>
             <TypeIt options={{
@@ -68,24 +80,24 @@ function Loader({hide, setHide}) {
                 lifeLike: true,
                 cursor: false,
                 startDelay: 500,
-                afterComplete: () => setTimeout(() => setHide(true), 500)
+                afterComplete: () => setTimeout(() => props.setHide(true), 500)
             }}>██████████████████</TypeIt>
             <span id="preloader" aria-hidden="true">ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789</span>
         </div>
-    ) : null
+    ) : null;
 }
 
-function Whoami(props) {
+function Whoami(props: SectionProps) {
     return (
         <Terminal command="whoami" typeDelay={60} preTypeDelay={500} postTypeDelay={300} {...props}>
             <h1 id="name">Noah Sausen</h1>
             <p>I'm a high school student in New York coding robots, websites, and software.
                 I also do live sound design and <Link href="https://flipper.net">pentesting</Link>.</p>
         </Terminal>
-    )
+    );
 }
 
-function Experience(props) {
+function Experience(props: SectionProps) {
     return (
         <Terminal command="experience" typeDelay={50} preTypeDelay={1000} postTypeDelay={400} {...props}>
             <hr/>
@@ -97,20 +109,20 @@ function Experience(props) {
             <p>├─ Counselor-in-Training (2026)</p>
             <p>└─ Python/Java/Web Teacher</p>
             <hr/>
-            <Link href="https://www.instagram.com/bbhstheater">BBHS Theatre</Link>
+            <Link href="https://www.instagram.com/bbhstheater">Blind Brook Theatre</Link>
             <p>└─ Sound Designer / Technician</p>
         </Terminal>
-    )
+    );
 }
 
-function Stack(props) {
+function Stack(props: SectionProps) {
   return (
       <Terminal command="stack" typeDelay={40} preTypeDelay={700} postTypeDelay={500} {...props}>
           <hr/>
           <p>Languages</p>
           <p>├─ Java</p>
           <p>├─ Python</p>
-          <p>├─ JavaScript</p>
+          <p>├─ TypeScript/JavaScript</p>
           <p>└─ HTML/CSS</p>
           <hr/>
           <p>Frameworks</p>
@@ -122,10 +134,10 @@ function Stack(props) {
           <p>├─ JetBrains IDEs</p>
           <p>└─ MacOS/Linux/Windows</p>
       </Terminal>
-  )
+  );
 }
 
-function Projects(props) {
+function Projects(props: SectionProps) {
     return (
         <Terminal command="projects" typeDelay={45} preTypeDelay={600} postTypeDelay={300} {...props}>
             <hr/>
@@ -135,13 +147,13 @@ function Projects(props) {
   );
 }
 
-function Contact(props) {
+function Contact(props: SectionProps) {
     return (
         <Terminal command="contact" typeDelay={40} preTypeDelay={400} postTypeDelay={450} {...props}>
             <div id="contact">
                 <LinkIcon iconFile={emailIcon} href="mailto:noahsausen@gmail.com">Email</LinkIcon>
                 <LinkIcon iconFile={githubIcon} href="https://github.com/noahsausen">GitHub</LinkIcon>
-                <LinkIcon iconFile={linkedinIcon} href="https://www.linkedin.com/in/noahsausen">GitHub</LinkIcon>
+                <LinkIcon iconFile={linkedinIcon} href="https://www.linkedin.com/in/noahsausen">LinkedIn</LinkIcon>
                 <LinkIcon iconFile={instagramIcon} href="https://www.instagram.com/noahsausen">Instagram</LinkIcon>
                 <LinkIcon iconFile={discordIcon} href="https://discord.com/users/990740976043704370">Discord</LinkIcon>
             </div>
