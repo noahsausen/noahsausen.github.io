@@ -1,6 +1,6 @@
-import './App.css';
+import './style.css';
 
-import {useState, type Dispatch, type ReactNode, type SetStateAction, } from "react";
+import { useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import TypeIt from 'typeit-react';
 
 import githubIcon from "./assets/github.svg";

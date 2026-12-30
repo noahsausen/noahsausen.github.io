@@ -1,2 +1,2 @@
 # [noahsausen.github.io](https://noahsausen.github.io)
-My personal website made with React and Vite.
+My personal website made with Vite, React, TypeScript, and Tailwind.

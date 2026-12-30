@@ -1,40 +1,26 @@
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap'); /*heading*/
-@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap'); /* footer */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap'); /* heading */
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&display=swap'); /* body */
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap'); /* footer */
 
-html, body, #root {
-  background: hsl(0 0% 5%);
-  text-size-adjust: 100%;
-  -webkit-text-size-adjust: 100%;
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "JetBrains Mono", monospace;
+  --font-pixel: "Press Start 2P", sans-serif;
+
+  --color-background: hsl(0 0% 5%);
+  --color-print: hsl(0 0% 95%);
+  --color-prompt: hsl(0 0% 60%);
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+@layer base {
+  html, body {
+    @apply bg-background text-print;
+  }
 
-#root {
-  min-height: 100vh;
-  min-width: 100vw;
-  padding: 2em;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: start;
-  align-items: start;
-  gap: 1.5em;
-
-  color: hsl(0 0% 95%);
-  text-align: left;
-  text-wrap: pretty;
-  font-size: 1rem;
-  line-height: 1.5;
-
-  font-family: "JetBrains Mono", monospace;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
+  #root {
+    @apply p-8 flex flex-col gap-6 items-start text-pretty;
+  }
 }
 
 #loader {
