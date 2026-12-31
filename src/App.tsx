@@ -35,54 +35,100 @@ export default function App() {
 
 
 // REUSABLE COMPONENTS ↓ -------------- ↓ -------------- ↓
-function Terminal(props: {
-    children: ReactNode;
-    command: string;
-    typeDelay: number;
-    preTypeDelay: number;
-    postTypeDelay: number;
-} & SectionProps) {
+function Terminal(
+    props: {
+        children: ReactNode;
+        command: string;
+        typeDelay: number;
+        preTypeDelay: number;
+        postTypeDelay: number;
+    } & SectionProps
+) {
     return props.showFull ? (
-        <section className={props.showOutput ? "cursor-hidden" : ""}>
-            <p><small>{/*guest@home ~ %*/}❯ <b><TypeIt options={{
-                speed: props.typeDelay,
-                lifeLike: true,
-                cursor: true,
-                cursorChar: "<span class='cursor-block'>█</span>",
-                startDelay: props.preTypeDelay,
-                afterComplete: () => setTimeout(() => props.setShowOutput(true), props.postTypeDelay)
-            }}>{props.command}</TypeIt></b></small></p>
+        <section>
+            <h2 className="text-prompt font-semibold">
+                ❯ <TypeIt
+                    className={props.showOutput ? "[&>.ti-cursor]:invisible!" : undefined}
+                    options={{
+                        startDelay: props.preTypeDelay,
+                        speed: props.typeDelay,
+                        lifeLike: true,
+                        cursor: true,
+                        cursorChar: "█",
+                        afterComplete: () => setTimeout(
+                            () => props.setShowOutput(true),
+                            props.postTypeDelay
+                        ),
+                    }}
+                >
+                    {props.command}
+                </TypeIt>
+            </h2>
             {props.showOutput ? props.children : null}
         </section>
     ) : null;
 }
 
+function Folder(props: {heading: ReactNode, items: ReactNode[]}) {
+    return ( <>
+        <h3 className="mt-1.5">{props.heading}</h3>
+        <ul>
+            {props.items.map((item, index) => {
+                const isLast = index === props.items.length - 1;
+
+                return (
+                    <li key={index}>{isLast ? "└─ " : "├─ "}{item}</li>
+                );
+            })}
+        </ul>
+    </> )
+}
+
 function Link(props: {href: string, children: ReactNode}) {
     return (
-        <a href={props.href} target="_blank" rel="noopener noreferrer">{props.children}</a>
+        <a
+            className="underline decoration-dotted decoration-2 underline-offset-2 decoration-neutral-500 transition hover:decoration-solid hover:decoration-neutral-400"
+            href={props.href} target="_blank" rel="noopener noreferrer"
+        >{props.children}</a>
     );
 }
 
-function LinkIcon(props: {href: string, iconFile: string, children: string}) {
+function LinkIcon(props: {name: string, href: string, iconSrc: string}) {
     return (
-        <Link href={props.href}><img src={props.iconFile} alt={props.children} title={props.children}/></Link>
+        <Link href={props.href}>
+            <img className="w-8 h-auto" src={props.iconSrc} alt={props.name} title={props.name}/>
+        </Link>
     );
 }
 
+// function Highlight(props: {children: ReactNode}) {
+//     return (
+//         <mark className="bg-print text-background font-semibold">{props.children}</mark>
+//     );
+// }
 
 // PAGE SECTIONS ↓ -------------- ↓ -------------- ↓
 function Loader(props: {hide: boolean; setHide: Dispatch<SetStateAction<boolean>>}) {
     return !props.hide ? (
-        <div id="loader">
+        <div className="fixed inset-0 flex flex-col items-center justify-center">
             <p>Booting...</p>
-            <TypeIt options={{
-                speed: 25,
-                lifeLike: true,
-                cursor: false,
-                startDelay: 500,
-                afterComplete: () => setTimeout(() => props.setHide(true), 500)
-            }}>██████████████████</TypeIt>
-            <span id="preloader" aria-hidden="true">ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789</span>
+            <TypeIt
+                className="text-nowrap w-[19ch]"
+                options={{
+                    speed: 25,
+                    lifeLike: true,
+                    cursor: false,
+                    startDelay: 500,
+                    afterComplete: ()=> setTimeout(
+                        ()=> props.setHide(true),
+                        500
+                    )
+                }}
+                aria-hidden
+            >
+                {"█".repeat(18)}
+            </TypeIt>
+            <span className="font-pixel fixed invisible">ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789</span>
         </div>
     ) : null;
 }
@@ -90,7 +136,7 @@ function Loader(props: {hide: boolean; setHide: Dispatch<SetStateAction<boolean>
 function Whoami(props: SectionProps) {
     return (
         <Terminal command="whoami" typeDelay={60} preTypeDelay={500} postTypeDelay={300} {...props}>
-            <h1 id="name">Noah Sausen</h1>
+            <h1 className="font-pixel text-4xl my-5">Noah Sausen</h1>
             <p>I'm a high school student in New York coding robots, websites, and software.
                 I also do live sound design and <Link href="https://flipper.net">pentesting</Link>.</p>
         </Terminal>
@@ -100,17 +146,18 @@ function Whoami(props: SectionProps) {
 function Experience(props: SectionProps) {
     return (
         <Terminal command="experience" typeDelay={50} preTypeDelay={1000} postTypeDelay={400} {...props}>
-            <hr/>
-            <Link href="https://jellyfishbbhs.com">FTC Team 4654 Jellyfish</Link>
-            <p>├─ Software Officer (26-27)</p>
-            <p>└─ Programmer</p>
-            <hr/>
-            <Link href="https://www.summertech.net">SummerTech</Link>
-            <p>├─ Counselor-in-Training (2026)</p>
-            <p>└─ Python/Java/Web Teacher</p>
-            <hr/>
-            <Link href="https://www.instagram.com/bbhstheater">Blind Brook Theatre</Link>
-            <p>└─ Sound Designer / Technician</p>
+            <Folder
+                heading={<Link href="https://jellyfishbbhs.com">FTC Team 4654 Jellyfish</Link>}
+                items={["Software Officer (26-27)", "Programmer"]}
+            />
+            <Folder
+                heading={<Link href="https://www.summertech.net">SummerTech</Link>}
+                items={["Counselor-in-Training (2026)", "Python/Java/Web Teacher"]}
+            />
+            <Folder
+                heading={<Link href="https://www.instagram.com/bbhstheater">Blind Brook Theatre</Link>}
+                items={["Sound Designer / Technician"]}
+            />
         </Terminal>
     );
 }
@@ -118,21 +165,15 @@ function Experience(props: SectionProps) {
 function Stack(props: SectionProps) {
   return (
       <Terminal command="stack" typeDelay={40} preTypeDelay={700} postTypeDelay={500} {...props}>
-          <hr/>
-          <p>Languages</p>
-          <p>├─ Java</p>
-          <p>├─ Python</p>
-          <p>├─ TypeScript/JavaScript</p>
-          <p>└─ HTML/CSS</p>
-          <hr/>
-          <p>Frameworks</p>
-          <p>├─ FTC RobotCore</p>
-          <p>└─ React</p>
-          <hr/>
-          <p>Tools</p>
-          <p>├─ Git</p>
-          <p>├─ JetBrains IDEs</p>
-          <p>└─ MacOS/Linux/Windows</p>
+          <Folder heading="Languages"
+                  items={["Java", "Python", "JavaScript/TypeScript", "HTML/CSS"]}
+          />
+          <Folder heading="Frameworks"
+                  items={["FTC RobotCore", "React/Vite/Next.js", "Tailwind CSS"]}
+          />
+          <Folder heading="Tools"
+                  items={["Git", "JetBrains IDEs", "MacOS/Linux/Windows"]}
+          />
       </Terminal>
   );
 }
@@ -140,9 +181,9 @@ function Stack(props: SectionProps) {
 function Projects(props: SectionProps) {
     return (
         <Terminal command="projects" typeDelay={45} preTypeDelay={600} postTypeDelay={300} {...props}>
-            <hr/>
-            <Link href="https://remarks-app.vercel.app">Remarks</Link>
-            <p>└─ A simple text-based social media service, built with a React frontend, Express backend, MongoDB Atlas, and JWT.</p>
+            <Folder heading={<Link href="https://remarks-app.vercel.app">Remarks</Link>}
+                    items={["A simple text-based social media service, built with a React frontend, Express backend, MongoDB Atlas, and JWT."]}
+            />
         </Terminal>
   );
 }
@@ -150,19 +191,13 @@ function Projects(props: SectionProps) {
 function Contact(props: SectionProps) {
     return (
         <Terminal command="contact" typeDelay={40} preTypeDelay={400} postTypeDelay={450} {...props}>
-            <div id="contact">
-                <LinkIcon iconFile={emailIcon} href="mailto:noahsausen@gmail.com">Email</LinkIcon>
-                <LinkIcon iconFile={githubIcon} href="https://github.com/noahsausen">GitHub</LinkIcon>
-                <LinkIcon iconFile={linkedinIcon} href="https://www.linkedin.com/in/noahsausen">LinkedIn</LinkIcon>
-                <LinkIcon iconFile={instagramIcon} href="https://www.instagram.com/noahsausen">Instagram</LinkIcon>
-                <LinkIcon iconFile={discordIcon} href="https://discord.com/users/990740976043704370">Discord</LinkIcon>
+            <div className="mt-3.5 flex gap-7 items-center flex-wrap">
+                <LinkIcon name="Email" iconSrc={emailIcon} href="mailto:noahsausen@gmail.com"/>
+                <LinkIcon name="GitHub" iconSrc={githubIcon} href="https://github.com/noahsausen"/>
+                <LinkIcon name="LinkedIn" iconSrc={linkedinIcon} href="https://www.linkedin.com/in/noahsausen"/>
+                <LinkIcon name="Instagram" iconSrc={instagramIcon} href="https://www.instagram.com/noahsausen"/>
+                <LinkIcon name="Discord" iconSrc={discordIcon} href="https://discord.com/users/990740976043704370"/>
             </div>
         </Terminal>
     );
 }
-
-// function Footer() {
-//   return (
-//       <p id="footer">&copy; {new Date().getFullYear()} Noah Sausen &bull; Built with React</p>
-//   );
-// }
