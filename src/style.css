@@ -18,7 +18,11 @@
     @apply bg-background text-print;
   }
 
+  body {
+    @apply p-8;
+  }
+
   #root {
-    @apply p-8 flex flex-col gap-6 items-start text-pretty;
+    @apply flex flex-col gap-6 items-start text-pretty;
   }
 }
